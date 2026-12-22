@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stubworthy, keepsake movie tickets</title>
+<meta name="claude:search" content="Website for Stubworthy, a small business making custom keepsake movie tickets in Egypt at one price of EGP 149 a ticket. Visitors type names onto a live ticket that tilts and flips to a handwritten memory side, choose ready-made designs for films in cinemas or pre-orders, plan a home movie night ticket for 5 or more guests with optional extras, add their real cinema booking QR, and order through WhatsApp with digital or printed delivery to each guest. Colorful raffle-ticket look on deep blue, built for phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&family=Caveat:wght@600&family=Bebas+Neue&family=IM+Fell+English+SC&family=Cormorant+Garamond:wght@400&family=Black+Ops+One&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F2F4FF,#121A4A);--card:light-dark(#FFFFFF,#1A2460);--ink:light-dark(#1E2A78,#E9ECFF);--line:light-dark(#C9CEEB,#3A4699);--blue:#1E2A78;--blue2:#2A378C;--soft:#D9DEFF;--pink:#FF8FAB;--yellow:#FFD447;--mint:#6FE0BE;--lilac:#B9A4FF}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.02;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(34px,6vw,52px);font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,32px)}
+.mono{font-family:'Space Mono',monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;text-decoration:none;color:#fff}
+.links{display:flex;align-items:center;gap:26px}
+.links a:not(.btn){color:#fff;text-decoration:none}
+@media(max-width:760px){.links a:not(.btn){display:none}.links .btn{min-height:44px;padding:0 16px;font-size:15px}}
+</style>
+<header class="top">
+<nav class="wrap nav" aria-label="Main">
+<a class="logo" href="#top"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><path d="M2 2h30v7a3 3 0 0 0 0 6v7H2v-7a3 3 0 0 0 0-6z" fill="#FFD447"/><path d="M22 4v16" stroke="#1E2A78" stroke-width="2" stroke-dasharray="2 2"/></svg>Stubworthy</a>
+<div class="links">
+<a href="#tickets">Tickets</a><a href="#movienight">Movie nights</a><a href="#layouts">Layouts</a><a href="#scan">Scan &amp; Keep</a><a href="#soon">Coming soon</a><a href="#pricing">Pricing</a>
+<a class="btn" href="#order" style="background:var(--yellow);color:var(--blue)">Make your ticket</a>
+</div>
+</nav>
+</header>
+
+<style>
+.hero{background:var(--blue);color:#fff;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center;padding-block:40px 48px}
+.hero h1{font-size:clamp(46px,8vw,76px);line-height:.95;font-weight:800;letter-spacing:-.035em}
+.lead{color:var(--soft);font-size:clamp(17px,2.2vw,20px);margin:20px 0 26px}
+.fields{display:grid;gap:10px}
+.fields label{font-size:15px;color:var(--soft)}
+.fields input{height:54px;padding:0 16px;border-radius:14px;border:2px solid #4A58B8;background:var(--blue2);color:#fff;font:inherit;font-size:18px;width:100%}
+.fields input::placeholder{color:#AEB6EE}
+.swatches{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.sw{width:44px;height:44px;border-radius:12px;border:3px solid var(--blue2);cursor:pointer}
+.sw[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--blue),0 0 0 5px #fff}
+.stage{display:grid;justify-items:center;gap:18px}
+.tilt{width:100%;max-width:600px;padding:14px}
+.ticket{position:relative;overflow:hidden;display:flex;color:var(--blue);background:var(--pink);border-radius:18px;min-height:240px;box-shadow:0 24px 60px rgba(8,12,48,.45);transition:background .2s}
+.tmain{position:relative;z-index:1;flex:1;padding:24px 26px;display:flex;flex-direction:column;gap:12px}
+.thead{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;letter-spacing:.1em}
+.tfilm{font-size:clamp(28px,5vw,40px);font-weight:800;line-height:1;overflow-wrap:anywhere}
+.tnames{border-top:2px solid var(--blue);padding-top:10px}
+.tnames b{display:block;font-size:clamp(20px,3.4vw,26px);font-weight:600;line-height:1.15;overflow-wrap:anywhere}
+.tmeta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px}
+.perf{border-left:3px dashed var(--blue);margin:16px 0}
+.stage{background:radial-gradient(closest-side,#4A5BD0 0%,transparent 75%) center 38%/100% 70% no-repeat}
+.tilt{position:relative}
+.stk{position:absolute;inset:26px 22px 18px 26px;border-radius:18px;background:var(--yellow);transform:rotate(4deg) translate(14px,10px);box-shadow:0 18px 40px rgba(8,12,48,.35);transition:background .2s}
+@keyframes wob{0%,100%{transform:none}25%{transform:rotate(-3deg) translateY(-4px)}60%{transform:rotate(2.5deg)}}
+@media (hover:none){.tilt.wob{animation:wob 1.1s ease-in-out 2}}
+.c3{position:relative;z-index:1;display:grid;transform-style:preserve-3d;transform:rotate(-2deg);transition:transform .12s ease-out}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;position:relative;transform:translateZ(1px)}
+#front{transition:visibility 0s .3s}
+.tback{visibility:hidden;transition:visibility 0s .3s}
+.c3.flipped #front{visibility:hidden}.c3.flipped .tback{visibility:visible}
+.holo,.stamp,.ticket{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#tilt{touch-action:pan-y;cursor:pointer}
+.hint{display:none;margin:0;font-size:14px;color:var(--soft);text-align:center}
+@media (hover:none){.hint{display:block}}
+.ticket::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.22;mix-blend-mode:multiply;pointer-events:none;z-index:2}
+.perf{position:relative}
+.perf::before,.perf::after{content:"";position:absolute;left:-16px;width:29px;height:29px;border-radius:50%;background:var(--blue);z-index:3}
+.perf::before{top:-31px}.perf::after{bottom:-31px}
+.holo{position:absolute;right:-24px;top:-26px;z-index:4;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;text-align:center;font:700 8px/1.2 'Space Mono',monospace;letter-spacing:.08em;color:#1E2A78;background:radial-gradient(circle at 35% 30%,#fff9 0 18%,transparent 40%),conic-gradient(from var(--a,0deg),#ff9fd1,#9fe7ff,#fff3a0,#b9a4ff,#7cf5c8,#ff9fd1);box-shadow:inset 0 0 0 3px #ffffffaa,0 4px 10px #0004;transform:rotate(12deg)}
+.stamp{position:absolute;right:176px;top:38%;z-index:4;width:118px;height:118px;border-radius:50%;border:4px double #D7263D;color:#D7263D;display:grid;place-items:center;text-align:center;font:700 12px/1.3 'Space Mono',monospace;letter-spacing:.12em;transform:rotate(-16deg);opacity:.78;mix-blend-mode:multiply;pointer-events:none}
+.stamp b{display:block;font-size:17px;letter-spacing:.08em}
+.stamp[hidden],#till[hidden]{display:none}
+.stamp.hit{animation:thump .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes thump{from{transform:rotate(-16deg) scale(1.7);opacity:0}}
+.tback{transform:rotateY(180deg) translateZ(1px);background:#FFFDF7;color:#1E2A78;border-radius:18px;padding:22px 26px;box-shadow:0 24px 60px rgba(8,12,48,.45);display:flex;flex-direction:column;justify-content:space-between;gap:8px;overflow:hidden}
+.tback::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.18;mix-blend-mode:multiply;pointer-events:none}
+.hw{font-family:'Caveat',cursive;font-size:26px;line-height:1;color:#C2185B}
+.mrow{display:flex;align-items:flex-end;gap:10px;font:12px 'Space Mono',monospace;letter-spacing:.06em;border-bottom:1.5px solid #1E2A7840;padding-bottom:3px}
+.mrow .hw{flex:1;min-width:0;overflow-wrap:anywhere}
+.flipb{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+@media(max-width:480px){.holo{width:44px;height:44px;font-size:6px;right:-8px;top:-28px}.stamp{width:78px;height:78px;font-size:8px;right:100px;top:auto;bottom:10%;opacity:.6}.stamp b{font-size:12px}.tback{padding:16px 18px}.hw{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.c3{transition:none}#front,.tback{transition:none}}
+
+.stub{flex:0 0 124px;padding:20px 14px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}
+.seat{font-size:40px;font-weight:700;line-height:1}
+.stub .hq{width:92px;font-size:11px;border:2px dashed var(--blue);padding:6px;border-radius:8px}.stub .hq[hidden],.ph[hidden]{display:none}
+.bars{width:86px;height:52px;background:repeating-linear-gradient(90deg,var(--blue) 0 2px,transparent 2px 4px,var(--blue) 4px 7px,transparent 7px 9px)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;background:var(--blue2);padding:6px;border-radius:28px;justify-content:center}
+.seg button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;text-align:center}
+.buy strong{font-size:30px;color:#fff;white-space:nowrap}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr);gap:28px}.stage{order:-1}}
+@media(max-width:480px){.tmain{padding:18px}.stub{flex-basis:88px;padding:16px 8px}.seat{font-size:30px}.bars{width:60px;height:40px}.stub .hq{width:70px;font-size:9px}.seg button{padding:0 12px;font-size:15px}.thead span:last-child{display:none}.tmeta{font-size:12px}}
+</style>
+<section class="hero" id="top">
+<div class="wrap hgrid">
+<div>
+<h1>Keep the ticket. Keep the night.</h1>
+<p class="lead">Custom movie tickets for your film, your people and your day. Scan it at the door, then keep it forever.</p>
+<div class="fields">
+<label for="nm">Whose names go on it?</label>
+<input id="nm" maxlength="34" placeholder="Maya &amp; Omar" autocomplete="off">
+<label for="fm">Which film?</label>
+<input id="fm" maxlength="30" placeholder="Film title" autocomplete="off">
+<div class="swatches" role="group" aria-label="Ticket paper"><span style="font-size:15px;color:var(--soft);margin-right:6px">Ticket paper</span><span id="sws" style="display:contents"></span></div>
+</div>
+</div>
+<div class="stage">
+<div class="tilt" id="tilt">
+<div class="stk" id="stk" aria-hidden="true"></div>
+<div class="c3" id="c3">
+<div class="face" id="front">
+<div class="holo" aria-hidden="true">STUB<br>WORTHY<br>ORIGINAL</div>
+<div class="stamp" id="stamp" hidden aria-hidden="true"><span>ADMITTED<b>KEPT</b>FOREVER</span></div>
+<div class="ticket" id="tk">
+<svg id="till" hidden viewBox="0 0 190 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="position:absolute;inset:0;width:80%;height:100%;z-index:0"><path d="M190 0 40 70 60 100 190 30Z" fill="#fff" opacity=".3"/><g fill="#1E2A78" opacity=".22"><circle cx="20" cy="82" r="9"/><path d="M4 100c0-12 32-12 32 0Z"/><circle cx="52" cy="84" r="8"/><path d="M38 100c0-11 28-11 28 0Z"/><circle cx="84" cy="82" r="9"/><path d="M68 100c0-12 32-12 32 0Z"/><circle cx="116" cy="85" r="8"/><path d="M102 100c0-10 28-10 28 0Z"/></g><g fill="#fff"><circle cx="120" cy="12" r="1.6"/><circle cx="150" cy="40" r="1.2"/><circle cx="96" cy="26" r="1.4"/><circle cx="170" cy="62" r="1.2"/></g></svg>
+<div class="tmain">
+<div class="thead mono"><span>STUBWORTHY CINEMA</span><span id="tline">PREMIERE</span></div>
+<div class="tfilm" id="tfilm">Your Film Title</div>
+<div class="tnames" style="display:flex;align-items:center;gap:12px"><div class="ph" id="tph" hidden style="width:64px;height:64px"><svg viewBox="0 0 60 60" aria-hidden="true" style="width:80%"><circle cx="22" cy="24" r="8" fill="#FFD447"/><path d="M8 50c0-12 28-12 28 0Z" fill="#FFD447"/><circle cx="40" cy="26" r="7" fill="#fff"/><path d="M28 50c0-10 24-10 24 0Z" fill="#fff"/></svg></div><div style="min-width:0"><span class="mono" style="font-size:11px;letter-spacing:.1em" id="tlab">ADMIT <span id="tadmit">TWO</span></span><span class="mono" style="font-size:11px;letter-spacing:.1em" id="tstar" hidden>STARRING</span><b id="tname">Your names here</b></div></div>
+<div class="tmeta mono"><span>SAT 14 FEB</span><span>8:15 PM</span><span>SCREEN 4</span></div>
+</div>
+<div class="perf"></div>
+<div class="stub mono"><div style="font-size:11px">ROW G</div><div class="seat" id="tseat">12</div><div class="bars" id="tbars"></div><div class="qrbox hq" id="qr1" hidden><span>Your cinema QR</span></div><div style="font-size:10px" id="tno">No. 004871</div></div>
+</div>
+</div>
+<div class="face tback" id="tbk" aria-hidden="true">
+<div style="display:flex;justify-content:space-between;font:700 12px 'Space Mono',monospace;letter-spacing:.12em"><span>THE MEMORY SIDE</span><span>STUBWORTHY</span></div>
+<div class="mrow"><span>WHO WENT</span><span class="hw yn2">Your names here</span></div>
+<div class="mrow"><span>WE SAW</span><span class="hw yf2">your film</span></div>
+<div class="mrow"><span>BEST SCENE</span><span class="hw">the ending!</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font:12px 'Space Mono',monospace;letter-spacing:.06em">OUR RATING <span style="color:#C2185B;font-size:18px;letter-spacing:.15em">&#9733;&#9733;&#9733;&#9733;&#9733;</span></span><span class="hw" style="font-size:22px">keep forever</span></div>
+</div>
+</div>
+</div>
+<p class="hint" id="hint">Tap the ticket to flip it. Drag sideways to tilt it.</p>
+<button type="button" class="flipb" id="flip" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span id="flipl">Flip to the memory side</span></button>
+<div class="seg" role="group" aria-label="Ticket type" id="lines"></div>
+<div class="seg" role="group" aria-label="Cinema QR" id="fmts"></div>
+<div class="seg" role="group" aria-label="Layout" id="layb"></div>
+<div class="buy"><span style="color:var(--soft)"><span id="pnote">Ready-made ticket</span> <strong id="price">EGP 149</strong> <span>per ticket</span></span><a class="btn" id="horder" href="#order" style="background:var(--pink);color:var(--blue)">Order this ticket</a></div>
+</div>
+</div>
+</section>
+
+<style>
+.reelbox{background:var(--blue);padding:18px 0 32px;overflow:hidden}
+.reel{display:flex;gap:20px;width:max-content;animation:roll 38s linear infinite}
+.reel:hover{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(-50%)}}
+.mini{flex:none;width:210px;height:118px;padding:12px 16px;border-radius:12px;border:0;border-right:3px dashed currentColor;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;color:var(--blue);font:inherit;cursor:pointer}
+.mini b{font-size:19px;line-height:1.05}
+</style>
+<div class="reelbox" role="region" aria-label="Tickets you can order now"><div class="reel" id="reel"></div><p class="wrap" style="margin:14px auto 0;color:var(--soft);font-size:13px">Tap a ticket to order it</p></div>
+
+<style>
+.sec{padding-block:clamp(56px,9vw,96px)}
+.sub{font-size:19px;max-width:640px;margin:12px 0 36px}
+.designs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.design{display:flex;flex-direction:column;gap:14px}
+.design h3{font-size:28px;font-weight:800}
+.design .tag{margin:-6px 0 0;font-weight:600}
+.design p{margin:0;font-size:16px}
+.buyrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.buyrow .btn{flex:1 1 140px;min-height:48px;padding:0 14px;font-size:15px}
+.tkt{container-type:inline-size}
+.designs.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
+.vt{position:absolute;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);white-space:nowrap}
+.vt.up{transform:translateY(-50%) rotate(180deg)}
+.vt.st{position:static;transform:rotate(180deg)}
+.dd{display:flex;aspect-ratio:2.2/1;border-radius:2cqw;overflow:hidden;box-shadow:0 14px 34px rgba(20,24,70,.25);font-family:'Space Mono',monospace;background:#fff}
+.dd .art{position:relative;flex:0 0 76%;color:#fff;background:radial-gradient(40% 35% at 30% 20%,#8A8C4A99,transparent 70%),radial-gradient(45% 40% at 70% 30%,#3E6B4499,transparent 70%),radial-gradient(60% 50% at 50% 75%,#1F3A2Acc,transparent 70%),radial-gradient(35% 30% at 85% 75%,#5C7A4A88,transparent 70%),linear-gradient(180deg,#22392B,#0C1511)}
+.dd .art::after{content:"";position:absolute;top:0;bottom:0;right:-0.8cqw;width:1.8cqw;background:repeating-linear-gradient(180deg,#111 0 3.6cqw,transparent 3.6cqw 6cqw);border-radius:1cqw}
+.vt{z-index:1}
+.ddm{position:absolute;left:11cqw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2cqw;z-index:1;width:50cqw}
+.ddm h4{margin:0;font:400 7cqw/1 'Bebas Neue','Arial Narrow',sans-serif;letter-spacing:.07em}
+.dstub{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:2.6cqw 2.4cqw;color:#111}
+.dqr{width:100%;aspect-ratio:1;background:#2C6A4B;border-radius:2cqw;color:#fff;display:grid;place-items:center;text-align:center;font:600 1.9cqw/1.3 'Bricolage Grotesque',sans-serif;padding:1.5cqw}
+.hn{display:flex;aspect-ratio:2.76/1;background:#000;color:#fff;border-radius:1.4cqw;overflow:hidden;box-shadow:0 14px 34px rgba(20,24,70,.25);font-family:'Bricolage Grotesque',sans-serif}
+.hstub{flex:0 0 17%;background:#fff;color:#111;margin:2.6cqw 0 2.6cqw 0;display:flex;align-items:center;justify-content:space-evenly;border-right:0.7cqw dashed #fff;outline:0.7cqw dashed #000;outline-offset:-0.35cqw}
+.hmain{flex:1;position:relative;border-left:0.5cqw dashed #fff;margin-left:2cqw}
+.hfilm{position:absolute;left:3cqw;top:14%;width:18cqw;font:700 2.8cqw/1 'IM Fell English SC',serif;color:#E0262B;overflow-wrap:break-word}
+.htxt{position:absolute;left:22cqw;right:16cqw;top:12%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.4cqw}
+.htxt h4{margin:0;font:400 4.2cqw/1.05 'IM Fell English SC',serif}
+.door{position:absolute;right:4cqw;top:8%;width:9cqw;height:56%}
+.door i{position:absolute;inset:0;background:linear-gradient(180deg,#FF3B30,#B3121B);box-shadow:0 0 4cqw #E0262B99}
+.door b{position:absolute;left:-9cqw;right:-2cqw;top:100%;height:22cqw;background:linear-gradient(180deg,#C8161Dcc,transparent);clip-path:polygon(40% 0,100% 0,70% 100%,0 100%)}
+.hgrid2{position:absolute;left:0;right:0;bottom:0;height:26%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:0.3cqw solid #fff;font:400 1.9cqw/1.2 'Space Mono',monospace}
+.hgrid2 span{padding:1.6cqw 2cqw;border-right:0.3cqw solid #fff;overflow-wrap:anywhere}
+.hgrid2 span:last-child{border-right:0}
+.lm{display:flex;aspect-ratio:3.08/1;border-radius:1.4cqw;overflow:hidden;box-shadow:0 14px 34px rgba(20,24,70,.25);background:#fff;font-family:'Bricolage Grotesque',sans-serif}
+.sea{position:relative;flex:0 0 60%;color:#fff;border-right:0.5cqw dotted #333;background:repeating-linear-gradient(105deg,transparent 0 5cqw,#ffffff12 5cqw 7cqw,transparent 7cqw 13cqw),radial-gradient(0.6cqw 0.6cqw at 70% 30%,#fff9 98%,transparent),radial-gradient(0.9cqw 0.9cqw at 76% 42%,#fff8 98%,transparent),radial-gradient(0.5cqw 0.5cqw at 82% 22%,#fffa 98%,transparent),radial-gradient(0.7cqw 0.7cqw at 60% 52%,#fff7 98%,transparent),radial-gradient(60% 60% at 60% 10%,#5FD3E8aa,transparent 70%),linear-gradient(180deg,#1C7FB0,#0B3A6B 70%,#062447)}
+.sea::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:radial-gradient(12% 70% at 10% 100%,#0F5C4A 98%,transparent),radial-gradient(9% 90% at 30% 100%,#127060 98%,transparent),radial-gradient(14% 60% at 88% 100%,#0F5C4A 98%,transparent)}
+.lmm{position:absolute;left:4cqw;top:5%;display:flex;flex-direction:column;gap:.6cqw;z-index:1}
+.lmm h4{margin:0;font:400 6cqw/0.9 'Cormorant Garamond',serif;color:#BFEFF7}
+.lstub{flex:1;display:flex;align-items:center;justify-content:space-evenly;gap:1cqw;padding:2cqw;font-family:'Bricolage Grotesque',sans-serif}
+.lqr{width:7cqw;aspect-ratio:1;border:0.3cqw dashed #2B6FA6;border-radius:1cqw;display:grid;place-items:center;font-size:1.2cqw;color:#2B6FA6;text-align:center}
+.t{position:relative;display:flex;aspect-ratio:1.85/1;border-radius:4cqi;overflow:hidden;box-shadow:0 14px 34px rgba(20,24,70,.22);font-family:'Space Mono',monospace}
+.t .m{flex:1;padding:4.6cqi 4.6cqi 4cqi;display:flex;flex-direction:column;justify-content:space-between;gap:1.4cqi;position:relative;z-index:1;min-width:0}
+.t .s{flex:0 0 24cqi;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:5cqi 2cqi 4cqi;position:relative;z-index:1}
+.t .k{font-size:max(9px,2.4cqi);letter-spacing:.12em}
+.t .yf{display:block;font-size:max(10px,3cqi);font-weight:700;letter-spacing:.04em;overflow-wrap:anywhere}
+.t .yn{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:4.8cqi;line-height:1.1;overflow-wrap:anywhere}
+.t .big{font-size:8cqi;font-weight:700;line-height:1}
+.bar{width:15cqi;height:8cqi;background:repeating-linear-gradient(90deg,currentColor 0 1.5px,transparent 1.5px 3px,currentColor 3px 5px,transparent 5px 7px)}
+.t1{color:#E8ECEF;background:repeating-linear-gradient(90deg,transparent 0 31cqi,#0006 31cqi 31.4cqi),linear-gradient(160deg,#4A525C,#262B31)}
+.t1 h4{font:400 8.6cqi/0.95 'Black Ops One',sans-serif;margin:0;color:#7BD389}
+.t1 .s{background:#2F6B3E;border-left:0.8cqi solid #FFB000}
+.rv{position:absolute;width:1.6cqi;height:1.6cqi;border-radius:50%;background:#8C959F;box-shadow:inset -0.3cqi -0.3cqi 0 #0005}
+.crack{position:absolute;left:38cqi;top:0;height:100%;width:20cqi;z-index:0}
+.t2{color:#3B1F0E;background:linear-gradient(180deg,#F6D9A4 0%,#E9B872 55%,#C46A2B 100%)}
+.t2 h4{font:700 7cqi/1.05 'Cinzel',serif;letter-spacing:.12em;margin:0}
+.t2 .s{border-left:0.6cqi dashed #3B1F0E80}
+.dunes{position:absolute;left:0;bottom:0;width:100%;height:55%;z-index:0}
+.t3{color:#fff}
+.t3 .half{position:absolute;inset:0}
+.t3 h4{font:800 7.4cqi/1 'Bricolage Grotesque',sans-serif;margin:0;letter-spacing:-.02em}
+.t3 .s{background:#1E2A78;border-left:0.6cqi dashed #fff}
+</style>
+<style>
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:start}
+.why h2{max-width:560px}
+.why p{margin:0 0 16px;font-size:18px;max-width:620px}
+.then{display:grid;gap:10px;margin-top:8px}
+.then div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;padding:14px 18px;border-radius:16px;background:var(--card);border:2px solid var(--line)}
+.then b{font-size:15px}
+.then .now3{background:var(--yellow);color:var(--blue);border-color:var(--yellow)}
+@media(max-width:860px){.why{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:480px){.then div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="wrap sec" id="why">
+<div class="why">
+<h2>Online booking took the paper ticket away. We're bringing it back.</h2>
+<div>
+<p>Booking at the box office used to leave you holding a ticket. You could write on it, keep it in your wallet or between the pages of a book, and find it years later and remember the whole night.</p>
+<p>Now a booking is a QR code in an app, and it's gone the moment the film ends. Stubworthy brings back that ticket: designed for your film, your people and your day. It can even carry your real booking QR, so the ticket you keep is the one you walked in with.</p>
+<div class="then">
+<div><b>Box office days</b><span>A paper stub you could write on and keep</span></div>
+<div><b>Online booking</b><span>A QR code in an app, gone after the film</span></div>
+<div class="now3"><b>With Stubworthy</b><span>A designed ticket you scan at the door, then keep for good</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec" id="tickets">
+<h2>Ready-made tickets</h2>
+<p class="sub">Finished designs, ready to order for EGP 99. Tap a ticket to see it up close, add your names, and choose whether to add your cinema QR.</p>
+<h3 style="font-size:28px;font-weight:800;margin:0 0 20px">In cinemas now: Avengers: Doomsday and Dune: Part Three</h3>
+<div class="designs">
+
+<article class="design">
+<div class="tkt"><div class="dd">
+<div class="art">
+<span class="vt" style="left:3.4cqw;font:400 4.6cqw/1 'Bebas Neue',sans-serif;letter-spacing:.18em">ADMIT ONE</span>
+<div class="ddm"><span style="font-size:2.1cqw;letter-spacing:.08em">VOX CINEMA &#8226; SEAT #3</span><h4>THE ADVENTURES OF DOOMSDAY</h4><span style="font-size:2.1cqw;letter-spacing:.08em">PRODUCTION BY <span class="ynu">YOUR NAMES</span></span></div>
+<span class="vt up" style="right:4cqw;font:400 3.6cqw/1 'Bebas Neue',sans-serif;letter-spacing:.16em">RATING: G</span>
+</div>
+<div class="dstub"><div class="dqr">Your movie QR code goes here</div><div style="text-align:right;font-size:2cqw;line-height:1.5">DATE ISSUED<br><b>18/12/26</b><br>TIME<br><b>9:00 &#8211; 11:00</b></div></div>
+</div></div>
+<h3>Doomsday Admit One</h3>
+<p class="tag">For Avengers: Doomsday</p>
+<p>Green storm clouds, a tall condensed title and an ADMIT ONE stub with a ready-made spot for your cinema QR. Your names go in the credits.</p>
+<div class="buyrow"><button type="button" class="btn" data-pick="0" style="background:var(--blue);color:#fff">Choose this ticket, EGP 99</button></div>
+</article>
+
+<article class="design">
+<div class="tkt"><div class="t t2">
+<svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;left:44cqi;top:6cqi;width:20cqi;z-index:0"><circle cx="50" cy="50" r="46" fill="#FFF4DC" opacity=".85"/></svg>
+<svg class="dunes" viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C30 18 55 20 80 28S130 40 160 24 190 18 200 22V50H0Z" fill="#D9934A" opacity=".75"/><path d="M0 40C25 32 50 34 75 40S120 46 150 36 185 34 200 38V50H0Z" fill="#A9541F" opacity=".8"/></svg>
+<div class="m">
+<span class="k">DEEP DESERT SCREENING</span>
+<h4>DEEP DESERT</h4>
+<div><span class="yf0" style="display:block;font-size:max(10px,3cqi);font-weight:700;letter-spacing:.04em;margin-bottom:.8cqi">DUNE: PART THREE</span><span class="k">ADMIT <span class="yc">TWO</span> TRAVELLERS</span><b class="yn">Your names here</b></div>
+<span class="k" style="color:#FFF4DC">HALL 1 / DAWN SHOW</span>
+</div>
+<div class="s"><span class="k">SEAT</span><span class="big">D9</span><span class="bar"></span><span class="k">SUNRISE ROW</span></div>
+</div></div>
+<h3>Deep Desert</h3>
+<p class="tag">For Dune: Part Three</p>
+<p>Warm sand layers, a pale sun and wide-set lettering, in colors that go from dawn to dusk. For fans who saw it on the biggest screen they could find.</p>
+<div class="buyrow"><button type="button" class="btn" data-pick="1" style="background:var(--blue);color:#fff">Choose this ticket, EGP 99</button></div>
+</article>
+
+<article class="design">
+<div class="tkt"><div class="t t3">
+<div class="half" style="background:linear-gradient(180deg,#F6D9A4,#C46A2B);clip-path:polygon(0 0,52% 0,40% 100%,0 100%)"></div>
+<div class="half" style="background:linear-gradient(160deg,#4A525C,#262B31);clip-path:polygon(52% 0,100% 0,100% 100%,40% 100%)"></div>
+<div class="m">
+<span class="k" style="color:#3B1F0E">ONE WEEKEND / TWO FILMS</span>
+<h4><span style="color:#3B1F0E">Sand</span><br><span style="padding-left:22cqi;color:#7BD389">&amp; Steel</span></h4>
+<div style="background:#1E2A78E6;border-radius:2cqi;padding:1.6cqi 2.4cqi"><span class="k" style="display:block">DUNE: PART THREE + AVENGERS: DOOMSDAY</span><b class="yn">Your names here</b></div>
+</div>
+<div class="s"><span class="k">FILMS</span><span class="big">2</span><span class="bar"></span><span class="k">SAT + SUN</span></div>
+</div></div>
+<h3>Sand &amp; Steel Double Feature</h3>
+<p class="tag">For seeing Dune: Part Three and Avengers: Doomsday</p>
+<p>Half desert, half steel, for everyone seeing both of December's big releases. Comes as two linked stubs, one per film, with both titles and dates.</p>
+<div class="buyrow"><button type="button" class="btn" data-pick="2" style="background:var(--blue);color:#fff">Choose this ticket, EGP 99</button></div>
+</article>
+
+</div>
+<h3 style="font-size:28px;font-weight:800;margin:56px 0 8px">Movie night favorites</h3>
+<p style="margin:0 0 28px;font-size:17px;max-width:640px">Ready-made designs for themed nights at home or with your film club. Movie night tickets are EGP 149 each, 5 or more per order.</p>
+<div class="designs two">
+<article class="design">
+<div class="tkt"><div class="hn">
+<div class="hstub"><span class="vt st" style="font:800 2.3cqw/1 'Bricolage Grotesque',sans-serif">HORROR MOVIE NIGHT</span><span class="vt st" style="font-size:1.5cqw">TICKET NO: 572024</span><span class="vt st" style="font-size:1.7cqw;font-weight:700">FRIDAY 5TH JULY</span></div>
+<div class="hmain">
+<div class="hfilm yfh">YOUR FILM</div>
+<div class="htxt"><span style="font-size:1.6cqw;letter-spacing:.3em;font-weight:700">THE BEST HORROR MOVIE NIGHT</span><h4>DARE YOU NOT TO SCREAM?</h4><span style="color:#E0262B;font-size:2cqw;font-weight:600">from the creators of the <span style="color:#fff">little mermaid</span> movie night</span></div>
+<div class="door" aria-hidden="true"><i></i><b></b></div>
+<div class="hgrid2"><span>8.30&#8211;10.30 PM</span><span>ADMIT: <span class="ynu">YOUR NAMES</span></span><span>SEAT 13</span></div>
+</div>
+</div></div>
+<h3>Dare You Not to Scream</h3>
+<p class="tag">For horror movie nights</p>
+<p>Pitch black with a glowing red doorway, a tear-off stub with your ticket number and date, and a time grid along the bottom.</p>
+<div class="buyrow"><button type="button" class="btn" data-pick="3" style="background:var(--blue);color:#fff">Choose for my movie night, EGP 149 a ticket</button></div>
+</article>
+<article class="design">
+<div class="tkt"><div class="lm">
+<div class="sea">
+<div class="lmm"><span style="font:400 3cqw/1 'Cormorant Garamond',serif;letter-spacing:.6em;padding-left:9cqw">THE</span><h4>LITTLE<br>MERMAID</h4><span style="font-size:1.9cqw;font-weight:700;letter-spacing:.04em">STARS CINEMA</span><span style="font-size:1.5cqw">MOVIE NIGHT FOR <span class="ynu">YOUR NAMES</span></span><span style="display:flex;gap:3cqw;align-items:baseline;margin-top:1.4cqw"><b style="font-size:3.6cqw">14&#8226;9</b><span style="font-size:1.6cqw">09.00 pm &#8211; 11.00 pm</span></span></div>
+<div style="position:absolute;right:5cqw;bottom:4cqw;z-index:1;font-size:1.6cqw;line-height:1.35"><span style="font-size:2.3cqw">Ticket Code</span><br><span style="font-size:2.3cqw">15-10VE</span><br>Dress code:<br>Swim shorts.</div>
+</div>
+<div class="lstub">
+<div class="vt st" style="color:#2B6FA6;line-height:1.05;text-align:left"><span style="font-size:1.2cqw;font-weight:700">Stars cinema</span><br><b style="font-size:3.4cqw">THE LITTLE<br>MERMAID</b><br><span style="font-size:1.2cqw">Under the stars Movie night</span></div>
+<div class="vt st" style="border:0.3cqw solid #9CC3E0;padding:1cqw .6cqw;color:#2B6FA6;font-size:1.3cqw;text-align:center"><b style="font-size:2.2cqw">14&#8226;9</b> &#183; 09.00&#8211;11.00</div>
+<div class="vt st" style="color:#2B6FA6;font-size:1.2cqw">Seat: VIP &#183; N11-402</div>
+<div class="lqr">Your QR</div>
+</div>
+</div></div>
+<h3>Under the Stars</h3>
+<p class="tag">For an underwater-themed movie night</p>
+<p>Ocean blues, light rays and bubbles, with a ticket code and a dress code printed on it (swim shorts, obviously).</p>
+<div class="buyrow"><button type="button" class="btn" data-pick="4" style="background:var(--blue);color:#fff">Choose for my movie night, EGP 149 a ticket</button></div>
+</article>
+</div>
+<p style="font-size:15px;margin:22px 0 0">Every ready-made ticket includes up to 4 names, your film title, date, time and seat, and is ready within 24 hours. Take it as it is, or add your cinema QR at no extra cost.</p>
+<p style="font-size:14px;margin:8px 0 0">Fan-made designs inspired by the season's films. Stubworthy is not affiliated with or endorsed by any film studio, and we don't use official logos, posters or artwork. Film titles belong to their owners.</p>
+
+</section>
+
+<style>
+.mn{background:var(--lilac);color:var(--blue)}
+.mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"h t" "b t";column-gap:44px;align-items:start}.mhead{grid-area:h}.mbody{grid-area:b}.mtk{grid-area:t}
+.mform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mform div{display:grid;gap:6px}
+.mform .full{grid-column:1/-1}
+.mform label{font-size:15px;font-weight:600}
+.mform input{min-height:48px;border:2px solid var(--blue);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;color:var(--blue);background:#F6F2FF;width:100%}
+.mtk{container-type:inline-size;position:sticky;top:20px}
+.mt{display:flex;background:#FFF6E0;color:#2A1F5C;border-radius:3cqi;overflow:hidden;box-shadow:0 20px 48px rgba(30,42,120,.35);transform:rotate(-1.5deg);font-family:'Space Mono',monospace;position:relative}
+.mt::before{content:"";position:absolute;inset:1.6cqi;border:0.4cqi solid #2A1F5C;border-radius:2cqi;pointer-events:none}
+.mt .m{flex:1;min-width:0;padding:5cqi 5cqi 4.4cqi;display:flex;flex-direction:column;gap:2.4cqi}
+.mt .k{font-size:max(9px,2.3cqi);letter-spacing:.14em}
+.mt h4{margin:0;font:800 7.6cqi/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.mt .row{display:flex;flex-wrap:wrap;gap:1cqi 4cqi;font-size:max(10px,2.6cqi)}
+.mt ol{margin:0;padding:0 0 0 5cqi;font:600 max(12px,3.6cqi)/1.3 'Bricolage Grotesque',sans-serif}
+.mt .ex{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1cqi 3cqi;font-size:max(10px,2.6cqi);border-top:0.4cqi dashed #2A1F5C66;padding-top:2.4cqi}
+.mt .ex b{letter-spacing:.1em;font-weight:700}.mt .ex[hidden]{display:none}
+.mt .s{flex:0 0 24cqi;background:#2A1F5C;color:#FFF6E0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:6cqi 2cqi;border-left:0.6cqi dashed #FFF6E0}
+.mt .s .big{font:800 6cqi/1 'Bricolage Grotesque',sans-serif}
+.msel{min-height:48px;border:2px solid var(--blue);border-radius:12px;padding:0 12px;font:inherit;font-size:16px;color:var(--blue);background:#F6F2FF;width:100%}
+.mform [hidden]{display:none}
+.mx{border:2px dashed var(--blue);border-radius:16px;padding:12px 16px 16px;margin:4px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mx legend{font-weight:700;padding:0 6px}
+.mx .xchk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px}
+.mx .xchk label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}
+.mx .xchk input{width:22px;height:22px;min-height:0;accent-color:var(--blue)}
+.mx div{display:grid;gap:6px}
+@media(max-width:520px){.mx{grid-template-columns:minmax(0,1fr)}}
+.mperks{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.mperks span{background:#F6F2FF;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600}
+@media(max-width:900px){.mgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "t" "b";row-gap:28px}.mtk{position:static}}
+@media(max-width:520px){.mform{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="mn" id="movienight">
+<div class="wrap sec">
+<div class="mgrid">
+<div class="mhead">
+<h2>Movie nights, on a ticket of their own</h2>
+<p class="sub" style="color:var(--blue);margin-bottom:24px">For the friends who turn the living room into a cinema: marathons, film clubs, birthday screenings, the first film you watched in your new home. Fill in the main details and watch your ticket build itself, then add extras if you like. Movie night orders start at 5 tickets.</p>
+</div>
+<div class="mbody">
+<div class="mform">
+<div class="full"><label for="m0">Ticket design</label><select id="m0" class="msel"><option value="c">Custom: we design it around your night</option><option value="3">Dare You Not to Scream (horror)</option><option value="4">Under the Stars (underwater)</option></select></div>
+<div class="full"><label for="m1">Name your movie night</label><input id="m1" maxlength="40" value="Friday Night Marathon"></div>
+<div><label for="m2">Where</label><input id="m2" maxlength="30" value="Our living room"></div>
+<div><label for="m3">When</label><input id="m3" maxlength="30" value="Fri 26 Dec, 8:00 PM"></div>
+<div class="full"><label for="m4">The lineup (separate films with commas)</label><input id="m4" maxlength="120" value="Dune: Part Three, Avengers: Doomsday"></div>
+<div><label for="m9">Number of tickets (5 or more)</label><input id="m9" type="number" min="5" max="200" step="1" inputmode="numeric" value="5"></div>
+<div style="align-self:end"><p id="mprice" style="margin:0;font-weight:700;font-size:17px">5 tickets x EGP 149 = EGP 745</p></div>
+<p class="full" id="m9err" hidden style="margin:0;color:#B0124A;font-weight:600">Movie night orders start at 5 tickets.</p>
+<fieldset class="full mx"><legend>Optional extras for your ticket</legend>
+<div class="xchk"><label><input type="checkbox" id="x5"> Snack menu</label><label><input type="checkbox" id="x6"> Dress code</label><label><input type="checkbox" id="x7"> House rule</label><label><input type="checkbox" id="x8"> Number of guests</label></div>
+<div id="w5" hidden><label for="m5">Snack menu</label><input id="m5" maxlength="40" value="Popcorn and koshary"></div>
+<div id="w6" hidden><label for="m6">Dress code</label><input id="m6" maxlength="30" value="Pyjamas only"></div>
+<div id="w7" hidden><label for="m7">House rule</label><input id="m7" maxlength="40" value="Phones face down"></div>
+<div id="w8" hidden><label for="m8">How many guests</label><input id="m8" maxlength="12" inputmode="numeric" value="6"></div>
+</fieldset>
+</div>
+<div class="mperks"><span>Any film, any year</span><span>Your own lineup</span><span>One round of changes</span><span>Minimum 5 tickets</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<button type="button" class="btn" id="mgo" style="background:var(--blue);color:#fff">Order this movie night ticket</button>
+<span style="font-size:16px">EGP 149 a ticket, 5 tickets or more.</span>
+</div>
+</div>
+<div class="mtk" aria-label="Your movie night ticket preview">
+<div class="mt">
+<div class="m">
+<div style="display:flex;justify-content:space-between;gap:8px"><span class="k">HOME SCREENING</span><span class="k">MOVIE NIGHT</span></div>
+<h4 id="v1">Friday Night Marathon</h4>
+<div class="row"><span id="v2">Our living room</span><span id="v3">Fri 26 Dec, 8:00 PM</span></div>
+<div><span class="k">TONIGHT'S LINEUP</span><ol id="v4"></ol></div>
+<div class="ex" id="vx"></div>
+<div><span class="k">ADMIT</span><b class="yn" style="display:block;font:600 max(14px,4.4cqi)/1.1 'Bricolage Grotesque',sans-serif">Your names here</b></div>
+</div>
+<div class="s"><span class="k">TICKETS</span><span class="big" id="v8">5</span><span class="k">ANY<br>CUSHION</span><span class="k">KEEP<br>THIS<br>STUB</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.lays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
+.lay{display:flex;flex-direction:column;gap:12px}
+.lay h3{font-size:26px;font-weight:800}
+.lay p{margin:0;font-size:16px}
+.lay .add{font-weight:700}
+.lay .btn{margin-top:auto;align-self:flex-start;background:var(--blue);color:#fff;border:2px solid #fff}
+.lp{container-type:inline-size}
+.lt{position:relative;display:flex;aspect-ratio:1.9/1;border-radius:4cqi;overflow:hidden;box-shadow:0 14px 30px rgba(20,24,70,.22);font-family:'Space Mono',monospace;color:#1E2A78}
+.lt .m{flex:1;padding:5cqi;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:1;min-width:0}
+.lt .s{flex:0 0 22cqi;border-left:0.6cqi dashed #1E2A78;display:grid;place-items:center;position:relative;z-index:1;font-size:max(9px,2.4cqi)}
+.lt .k{font-size:max(9px,2.4cqi);letter-spacing:.12em}
+.lt b{font:800 7.4cqi/1 'Bricolage Grotesque',sans-serif;display:block;overflow-wrap:anywhere}
+.lt .yn{font:600 4.6cqi/1.1 'Bricolage Grotesque',sans-serif}
+.ph{flex:none;border-radius:50%;background:#1E2A78;display:grid;place-items:center;overflow:hidden;border:3px solid #fff}
+.ph img{width:100%;height:100%;object-fit:cover}
+</style>
+<section class="wrap sec" id="layouts">
+<h2>Pick a layout</h2>
+<p class="sub">Customizable and movie night tickets come in one of three layouts. Try them on the ticket at the top of the page.</p>
+<div class="lays">
+<article class="lay">
+<div class="lp"><div class="lt" style="background:#FFD447"><div class="m"><span class="k">STUBWORTHY CINEMA</span><b class="yfc">Your Film Title</b><div><span class="k">ADMIT <span class="yc">TWO</span></span><span class="yn" style="display:block">Your names here</span></div></div><div class="s">ROW G</div></div></div>
+<h3>Classic</h3>
+<p>Your film title, names and details on a paper color you choose. Clean, simple and timeless.</p>
+<p class="add">Customizable ticket, EGP 119</p>
+<button type="button" class="btn" data-lay="0">Use Classic</button>
+</article>
+<article class="lay">
+<div class="lp"><div class="lt" style="background:#B9A4FF">
+<svg viewBox="0 0 190 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="position:absolute;inset:0;width:78%;height:100%"><path d="M190 0 40 70 60 100 190 30Z" fill="#fff" opacity=".28"/><g fill="#1E2A78" opacity=".22"><circle cx="20" cy="80" r="9"/><path d="M4 100c0-12 32-12 32 0Z"/><circle cx="52" cy="82" r="8"/><path d="M38 100c0-11 28-11 28 0Z"/><circle cx="84" cy="80" r="9"/><path d="M68 100c0-12 32-12 32 0Z"/><circle cx="116" cy="83" r="8"/><path d="M102 100c0-10 28-10 28 0Z"/></g><g fill="#fff"><circle cx="120" cy="14" r="1.6"/><circle cx="150" cy="40" r="1.2"/><circle cx="90" cy="30" r="1.4"/></g></svg>
+<div class="m"><span class="k">STUBWORTHY CINEMA</span><b class="yfc">Your Film Title</b><div><span class="k">ADMIT <span class="yc">TWO</span></span><span class="yn" style="display:block">Your names here</span></div></div><div class="s">ROW G</div></div></div>
+<h3>Illustrated</h3>
+<p>We add original artwork in the mood of your film: its colors, setting and atmosphere, drawn by us. No studio characters or posters.</p>
+<p class="add">Customizable ticket, EGP 119</p>
+<button type="button" class="btn" data-lay="1">Use Illustrated</button>
+</article>
+<article class="lay">
+<div class="lp"><div class="lt" style="background:#FF8FAB"><div class="m" style="flex-direction:row;align-items:center;gap:4cqi;justify-content:flex-start">
+<div class="ph lph" style="width:30cqi;height:30cqi"><svg viewBox="0 0 60 60" aria-hidden="true" style="width:80%"><circle cx="22" cy="24" r="8" fill="#FF8FAB"/><path d="M8 50c0-12 28-12 28 0Z" fill="#FF8FAB"/><circle cx="40" cy="26" r="7" fill="#FFD447"/><path d="M28 50c0-10 24-10 24 0Z" fill="#FFD447"/></svg></div>
+<div style="min-width:0"><span class="k">STARRING</span><span class="yn" style="display:block">Your names here</span><span class="k" style="display:block;margin-top:2cqi">IN</span><b class="yfc" style="font-size:6cqi">Your Film Title</b></div>
+</div><div class="s">ROW G</div></div></div>
+<h3>Starring you</h3>
+<p>A poster-style ticket where you and your friends are the stars: your photo, your names in the credits, in our own original design.</p>
+<p class="add">Customizable ticket, EGP 119</p>
+<button type="button" class="btn" data-lay="2">Use Starring you</button>
+</article>
+</div>
+<p style="font-size:14px;margin:22px 0 0">To keep every ticket original, we don't add real movie characters or edit official posters. Only send photos of people who are happy to be on the ticket.</p>
+</section>
+
+<style>
+.scan{background:var(--mint);color:var(--blue)}
+.scan .sub{color:var(--blue)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.pair{display:grid;gap:16px;justify-items:center}
+.front,.back{width:100%;max-width:520px;container-type:inline-size}
+.fr{display:flex;aspect-ratio:1.9/1;background:#1E2A78;color:#fff;border-radius:4cqi;overflow:hidden;box-shadow:0 18px 40px rgba(20,24,70,.3);transform:rotate(-1.5deg);font-family:'Space Mono',monospace}
+.fr .m{flex:1;padding:5cqi;display:flex;flex-direction:column;justify-content:space-between}
+.fr h4{margin:0;font:800 8cqi/1 'Bricolage Grotesque',sans-serif;color:var(--yellow)}
+.fr .k{font-size:max(9px,2.4cqi);letter-spacing:.12em}
+.fr .yn{display:block;font:600 4.8cqi/1.1 'Bricolage Grotesque',sans-serif}
+.fr .s{flex:0 0 36cqi;background:#fff;color:#1E2A78;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqi;border-left:0.7cqi dashed var(--yellow)}
+.qrbox{width:26cqi;aspect-ratio:1;border:0.6cqi dashed #1E2A78;border-radius:2cqi;display:grid;place-items:center;text-align:center;font-size:max(9px,2.3cqi);line-height:1.2;padding:2cqi;overflow:hidden;background:#fff}
+.qrbox img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.bk{background:#FFFDF7;color:#1E2A78;border-radius:4cqi;padding:5cqi 6cqi;box-shadow:0 14px 30px rgba(20,24,70,.22);transform:rotate(1.5deg);font-family:'Space Mono',monospace;aspect-ratio:1.9/1;display:flex;flex-direction:column;justify-content:space-between}
+.bk .k{font-size:max(9px,2.4cqi);letter-spacing:.12em}
+.bk .ln{display:flex;gap:2cqi;align-items:flex-end;font-size:max(10px,2.8cqi)}
+.bk .ln span{white-space:nowrap}
+.bk .ln i{flex:1;border-bottom:0.3cqi solid #1E2A7866;height:3cqi}
+.flow{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px}
+.flow li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.flow .n{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.flow h3{font-size:20px;margin:2px 0 4px}
+.flow p{margin:0;font-size:16px}
+.perks{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.perks span{background:#fff;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600}
+@media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="scan" id="scan">
+<div class="wrap sec">
+<div class="sgrid">
+<div>
+<p style="display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;margin:0 0 16px">Free add-on</p>
+<h2>Scan &amp; Keep: the ticket that gets you in, then stays with you</h2>
+<p class="sub" style="margin-bottom:0">Add the QR code from your online booking to any ticket, at no extra cost. Show it at the cinema door, then keep it as a souvenir.</p>
+<ol class="flow">
+<li><span class="n">1</span><div><h3>Book your seats as usual</h3><p>Use any cinema's app or website, then take a screenshot of your booking QR.</p></div></li>
+<li><span class="n">2</span><div><h3>Send us the QR with your details</h3><p>Names, film, date and seat, plus any note you want on the ticket.</p></div></li>
+<li><span class="n">3</span><div><h3>Get your ticket within 2 hours</h3><p>Phone-sized and ready to scan at the door, with your real QR placed exactly as the cinema issued it.</p></div></li>
+<li><span class="n">4</span><div><h3>Keep it after the film</h3><p>Choose printed delivery and we print it on thick card with a memory side on the back, in a keepsake sleeve.</p></div></li>
+</ol>
+<div class="perks"><span>Memory side to write on</span><span>Star rating to fill in</span><span>Keepsake sleeve</span><span>2-hour digital delivery</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button type="button" class="btn" data-scan="1" style="background:var(--blue);color:#fff">Add my cinema QR</button></div>
+</div>
+<div class="pair" aria-label="Scan and Keep ticket, front and back">
+<div class="front"><div class="fr">
+<div class="m"><span class="k">SCAN &amp; KEEP / FRONT</span><h4>Your night, on a real ticket</h4><div><span class="k">ADMIT <span class="yc">TWO</span></span><b class="yn">Your names here</b></div><span class="k">ROW G / SEAT 12 / HALL 4</span></div>
+<div class="s"><div class="qrbox" id="qr2"><span>Your cinema QR goes here</span></div><span class="k" style="font-size:max(9px,2.2cqi)">SCAN AT THE DOOR</span></div>
+</div></div>
+<div class="back"><div class="bk">
+<span class="k">THE MEMORY SIDE</span>
+<div class="ln"><span>I went with</span><i></i></div>
+<div class="ln"><span>Favorite scene</span><i></i></div>
+<div class="ln"><span>Best line</span><i></i></div>
+<div class="ln"><span>My rating</span><span style="letter-spacing:.3em">☆☆☆☆☆</span></div>
+</div></div>
+</div>
+</div>
+<p style="margin:28px 0 0;font-size:14px">We place your QR at the same size or larger, black on white, with clear space around it so it scans. Keep your booking open in the cinema's app as a backup. We only use your booking QR to make your ticket and delete it once your order is delivered.</p>
+</div>
+</section>
+
+<style>
+.soon{background:var(--blue);color:#fff}
+.soon .sub{color:var(--soft)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.slot{display:flex;background:var(--blue2);border-radius:18px;overflow:hidden;min-height:132px}
+.when{flex:0 0 96px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--blue);border-right:3px dashed var(--blue);font-family:'Space Mono',monospace;text-align:center;padding:10px 4px}
+.when b{font-size:38px;line-height:1}
+.when span{font-size:13px;font-weight:700;letter-spacing:.08em}
+.what{flex:1;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.what h3{font-size:22px;font-weight:800;line-height:1.1}
+.what .g{font-size:15px;color:var(--soft)}
+.what .btn{align-self:flex-start;margin-top:auto;min-height:44px;padding:0 18px;font-size:15px;background:var(--yellow);color:var(--blue)}
+.cd{font-family:'Space Mono',monospace;font-size:13px;color:#fff}
+</style>
+<section class="soon" id="soon">
+<div class="wrap sec">
+<h2>Coming soon</h2>
+<p class="sub">Pre-order your ticket now and we'll design it in time for your screening. Lock in today's price, and we'll send the proof the week the film opens.</p>
+<div class="board" id="board"></div>
+<p style="margin:22px 0 0;font-size:14px;color:var(--soft)">Dates are US cinema release dates and may change; Egyptian release dates are often a few days apart. Every pre-order ticket is an original Stubworthy design, not official film artwork.</p>
+</div>
+</section>
+
+<style>
+.pband{background:var(--card)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;border-top:3px solid currentColor;padding-top:28px}
+.tier{border-radius:24px;padding:24px;color:var(--blue)}
+.tier h3{font-size:24px;margin:0}
+.tier .tp{margin:6px 0 12px;font-size:17px}.tier .tp b{font-size:44px;letter-spacing:-.02em;margin-right:6px}
+.tier p{margin:0}
+.pone{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;border-top:3px solid currentColor;border-bottom:1px solid var(--line);padding:28px 0}
+.pbig b{display:block;font-size:clamp(56px,10vw,88px);line-height:.9;font-weight:800;letter-spacing:-.03em}
+.pbig span{font-size:18px;font-weight:600}
+.pinc{margin:0;padding-left:20px;font-size:18px;line-height:1.8}
+.pdel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:24px}
+.pdel h3{font-size:22px;margin:0 0 6px}.pdel p{margin:0}
+.plist{display:grid;border-top:3px solid currentColor}
+.prow{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.prow.h{font-weight:600;padding:14px 0}
+.pname{font-weight:700;display:flex;gap:10px;align-items:flex-start}
+.pname i{flex:none;width:14px;height:14px;border-radius:4px;margin-top:6px}
+.pname small{display:block;font-weight:400;font-size:15px}
+.amt{font-size:26px;font-weight:800;line-height:1.1}
+.amt small{display:block;font-size:14px;font-weight:400}
+.amt .l{display:none;font-size:14px;font-weight:400}
+@media(max-width:640px){.prow.h{display:none}.prow{grid-template-columns:repeat(3,minmax(0,1fr))}.pname{grid-column:1/-1}.amt .l{display:block}.amt{font-size:22px}}
+</style>
+<section class="pband" id="pricing">
+<div class="wrap sec">
+<h2>Pricing</h2>
+<p class="sub">Every ticket comes as a digital file. Printed tickets are on thick card, cut to shape, and delivered in a gift envelope.</p>
+<div class="tiers">
+<div class="tier" style="background:var(--yellow)"><h3>Ready-made</h3><p class="tp"><b>EGP 99</b> per ticket</p><p>A finished design for a film in cinemas or a pre-order. Add your names and details, then take it as it is or add your cinema QR.</p></div>
+<div class="tier" style="background:var(--pink)"><h3>Customizable</h3><p class="tp"><b>EGP 119</b> per ticket</p><p>Your paper color, your layout (Classic, Illustrated or Starring you) and your text. Add your cinema QR if you like.</p></div>
+<div class="tier" style="background:var(--lilac)"><h3>Movie night</h3><p class="tp"><b>EGP 149</b> per ticket</p><p>A ticket for your home screening or film club, with your lineup and optional extras. 5 tickets or more per order.</p></div>
+</div>
+<div class="pdel">
+<div><h3>Digital delivery</h3><p><b>Free.</b> We send your tickets by email or WhatsApp, to you or to each guest.</p></div>
+<div><h3>Printed and delivered</h3><p><b>EGP 75 per address</b> in Cairo and Giza, to you or to each guest separately. Other governorates are quoted with your proof.</p></div>
+</div>
+<p style="margin:22px 0 0;font-size:16px">Extras: a frame for your stub (EGP 299), a handwritten gift note (EGP 39), express printing in 24 hours (EGP 99).</p>
+</div>
+</section>
+
+<style>
+.ogrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:48px;align-items:start}
+.form{background:var(--card);border:3px solid currentColor;border-radius:28px;padding:clamp(20px,4vw,36px)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fg div{display:grid;gap:6px}
+.fg [hidden]{display:none}
+.fg .full{grid-column:1/-1}
+.fg label{font-size:15px;font-weight:600}
+.fg input,.fg textarea{min-height:50px;border:2px solid #8C95D6;border-radius:12px;padding:10px 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);width:100%}
+.fg textarea{resize:vertical}
+.ck label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+.ck input,.rg input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--blue);margin:0}
+.dl{border:2px solid #8C95D6;border-radius:16px;padding:14px 16px 16px;margin:6px 0 0;display:grid;gap:14px}
+.dl legend{font-weight:800;font-size:18px;padding:0 6px}
+.fg .rg{display:flex;flex-wrap:wrap;gap:6px 22px}
+.rg label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
+.dl div:not(.rg):not([hidden]){display:grid;gap:6px}.dl [hidden]{display:none}
+.send{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:20px}
+.faq p{margin:0 0 14px;font-size:16px}
+.err{color:#C2185B;font-size:15px;margin:10px 0 0}
+@media(max-width:860px){.ogrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.fg{grid-template-columns:minmax(0,1fr)}.send .btn{width:100%}}
+</style>
+<section class="wrap sec" id="order">
+<div class="ogrid">
+<div>
+<h2>Make your ticket</h2>
+<p class="sub" style="margin-bottom:28px">Send us the details and we'll reply with a proof and a payment link within one working day. Approve it or ask for a change, and we'll deliver your ticket.</p>
+<div class="faq"><h3 style="font-size:22px;margin-bottom:10px">Questions people ask</h3>
+<p><strong>What file do I get?</strong> A high-resolution PNG for your phone and a print-ready PDF.</p>
+<p><strong>How long does delivery take?</strong> We print within 2 working days, then delivery takes 1 to 3 days depending on your city.</p>
+<p><strong>Can I order it as a gift?</strong> Yes. Add a gift note and we'll deliver it straight to them.</p></div>
+</div>
+<div class="form">
+<form id="of" novalidate>
+<div class="fg">
+<div class="full"><label for="o0">Ticket</label><select id="o0" style="min-height:50px;border:2px solid #8C95D6;border-radius:12px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg)"><optgroup label="Ready-made, EGP 99"><option value="0">Doomsday Admit One</option><option value="1">Deep Desert</option><option value="2">Sand &amp; Steel Double Feature</option></optgroup><optgroup label="Pre-orders, EGP 99" id="preg"></optgroup><optgroup label="Customizable, EGP 119"><option value="x">Customizable ticket (your colors and layout)</option></optgroup><optgroup label="Movie night, EGP 149 a ticket (5 or more)"><option value="c">Movie night: custom design</option><option value="3">Movie night: Dare You Not to Scream</option><option value="4">Movie night: Under the Stars</option></optgroup></select></div>
+<div id="lw"><label for="o7">Layout</label><select id="o7" style="min-height:50px;border:2px solid #8C95D6;border-radius:12px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg)"><option value="0">Classic</option><option value="1">Illustrated</option><option value="2">Starring you</option></select></div>
+<div><label for="o9">Number of tickets</label><input id="o9" type="number" min="1" max="200" step="1" inputmode="numeric" value="1"></div>
+<div class="full ck"><label><input type="checkbox" id="oqc"> Add my cinema booking QR to the ticket (free)</label></div>
+<div class="full" id="qf" hidden><label for="oq">Your cinema booking QR (a screenshot is fine)</label><input id="oq" type="file" accept="image/*" style="padding:10px"><span style="font-size:14px">Your QR appears on the ticket previews on this page. In this preview it stays on your device.</span></div>
+<div class="full" id="pf" hidden><label for="op">A photo of you and your friends</label><input id="op" type="file" accept="image/*" style="padding:10px"><span style="font-size:14px">Your photo appears on the ticket previews on this page. In this preview it stays on your device.</span></div>
+<div><label for="o1">Your name</label><input id="o1" autocomplete="name"></div>
+<div><label for="o2">Phone or WhatsApp</label><input id="o2" type="tel" autocomplete="tel" inputmode="tel"></div>
+<div><label for="o3">Film</label><input id="o3"></div>
+<div><label for="o4">Names on the ticket</label><input id="o4"></div>
+<div class="full"><label for="o5">Anything else for the ticket?</label><textarea id="o5" rows="4" placeholder="Date, cinema, seat, a quote, your film club's name…"></textarea></div>
+<fieldset class="full dl"><legend>How should we send your tickets?</legend>
+<div class="rg" role="radiogroup" aria-label="Delivery"><label><input type="radio" name="dm" id="d0" value="0" checked> Digital, by email or WhatsApp (free)</label><label><input type="radio" name="dm" id="d1" value="1"> Printed and delivered (EGP 75 per address)</label></div>
+<div class="rg" role="radiogroup" aria-label="Who receives them"><label><input type="radio" name="dw" id="w0" value="0" checked> Send them all to me</label><label><input type="radio" name="dw" id="w1" value="1"> Send each person their own ticket</label></div>
+<div id="adw" hidden><label for="o10">Delivery address</label><textarea id="o10" rows="2" placeholder="Street, building, area, city"></textarea></div>
+<div id="rcw" hidden><label for="o8" id="o8l">Each person's email or WhatsApp number, one per line</label><textarea id="o8" rows="4"></textarea><span id="o8n" style="font-size:14px"></span></div>
+</fieldset>
+</div>
+<p class="err" id="oerr" hidden>Add your name and a phone number so we can send your proof.</p>
+<div class="send"><span id="osum" style="font-size:16px">1 x EGP 149 = EGP 149</span><button class="btn" style="background:var(--blue);color:#fff;border:2px solid #fff" type="submit">Continue to WhatsApp</button></div>
+</form>
+<div id="done" hidden role="status" tabindex="-1">
+<p style="display:inline-block;background:var(--mint);color:var(--blue);border-radius:999px;padding:6px 14px;font-weight:700;margin:0 0 12px">One last step</p>
+<h3 style="font-size:30px;font-weight:800">Send your order to us on WhatsApp</h3>
+<p>Tap the button below. WhatsApp opens with your order already written, so just press send. We'll reply with your proof and payment details within one working day.</p>
+<p id="wanote" hidden style="font-weight:600">After you send it, attach your booking QR or photo in the same WhatsApp chat.</p>
+<pre id="wapre" style="white-space:pre-wrap;font:14px/1.5 'Space Mono',monospace;background:var(--bg);border-radius:12px;padding:14px;margin:0 0 16px;overflow-wrap:anywhere"></pre>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px"><a class="btn" id="wa" href="https://wa.me/201000992691" target="_blank" rel="noopener" style="background:#25D366;color:#0B3D1F">Send on WhatsApp</a><span style="font-size:15px">or message +20 100 099 2691</span></div>
+<button class="btn" type="button" id="again" style="background:transparent;color:inherit;border:2px solid currentColor">Order another ticket</button>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+#pop{border:0;border-radius:28px;padding:0;width:min(980px,94vw);max-width:none;max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(8,12,48,.5)}
+#pop::backdrop{background:rgba(10,14,50,.72)}
+#pop[open]{animation:pin .22s ease-out}
+@keyframes pin{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.pw{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.pv{position:relative;background:var(--blue);padding:56px 28px 40px;display:grid;place-items:center;align-content:center;gap:14px}
+.pv .tkt{width:100%;transform:rotate(-1.5deg)}
+.pqb{position:absolute;right:-6px;bottom:-18px;z-index:2;background:#fff;color:var(--blue);border:2px dashed var(--blue);border-radius:12px;padding:8px 10px;font:700 12px/1.2 'Space Mono',monospace;text-align:center;box-shadow:0 6px 16px #0004;transform:rotate(4deg)}
+.pqb[hidden]{display:none}
+.pi{padding:30px 28px 28px;display:grid;gap:12px;align-content:start}
+.pi h3{font-size:30px;font-weight:800}
+.pk{margin:0;display:inline-block;justify-self:start;background:var(--yellow);color:var(--blue);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.pi p{margin:0}
+.pl{margin:0;padding-left:20px;line-height:1.7}
+.pi label{font-weight:600;font-size:15px}
+.pi input[type=text]{min-height:48px;border:2px solid #8C95D6;border-radius:12px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);width:100%}
+.pq{border:2px solid #8C95D6;border-radius:16px;padding:10px 14px;margin:0;display:grid}
+.pq legend{font-weight:800;padding:0 6px}
+.pq label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
+.pq input{width:22px;height:22px;margin:0;accent-color:var(--blue)}
+.pa{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.pa b{font-size:28px}
+.px{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--blue);display:grid;place-items:center;cursor:pointer}
+@media(max-width:760px){.pw{grid-template-columns:minmax(0,1fr)}.pv{padding:60px 16px 30px}.pi{padding:22px 18px}.pa .btn{width:100%}}
+</style>
+<dialog id="pop" aria-labelledby="poph">
+<div class="pw">
+<div class="pv"><div id="popv" style="width:100%;position:relative"></div></div>
+<div class="pqb" id="pqb" hidden>Your cinema<br>QR here</div>
+<div class="pi">
+<p class="pk" id="popk">Ready-made ticket</p>
+<h3 id="poph">Ticket</h3>
+<p id="popt" style="font-weight:600"></p>
+<p id="popd"></p>
+<ul class="pl"><li>Up to 4 names, your film, date, time and seat</li><li>Ready within 24 hours</li><li>Digital or printed: you choose when you order</li></ul>
+<label for="popn">Names on the ticket</label><input type="text" id="popn" maxlength="34" placeholder="Maya &amp; Omar" autocomplete="off">
+<fieldset class="pq"><legend>Add your movie ticket QR?</legend>
+<label><input type="radio" name="pq" id="pq0" checked> Take it as it is</label>
+<label><input type="radio" name="pq" id="pq1"> Add my cinema booking QR (free)</label>
+</fieldset>
+<p id="pqn" hidden style="font-size:15px">We'll place the QR from your online booking on this ticket so it scans at the cinema door. You'll add it in the order form.</p>
+<div class="pa"><b id="popp">EGP 99</b><button type="button" class="btn" id="popgo" style="background:var(--blue);color:#fff">Continue to order</button></div>
+</div>
+</div>
+<button type="button" class="px" id="popx" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</dialog>
+
+<style>
+.foot{background:var(--blue);color:var(--soft)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:36px;font-size:15px}
+</style>
+<footer class="foot"><div class="wrap"><span style="color:#fff;font-weight:800;font-size:20px">Stubworthy</span><a href="https://wa.me/201000992691" target="_blank" rel="noopener" style="color:#fff">WhatsApp +20 100 099 2691</a><span>Made for people who keep the ticket.</span></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const P=[['Raffle pink paper','#FF8FAB'],['Canary yellow paper','#FFD447'],['Mint paper','#6FE0BE'],['Lilac paper','#B9A4FF']];
+const LINES=['Customizable','Movie night'],LAYS=['Classic','Illustrated','Starring you'],QRS=['No QR','Add my cinema QR'];
+const PRICES={rm:99,cu:119,mn:149},DEL=75,MIN_MN=5;
+const FILMS=[['IN CINEMAS NOW','Avengers: Doomsday','Doomsday Admit One design','linear-gradient(180deg,#2E4A36,#0C1511)','#E8ECEF','data-pick="0"'],['IN CINEMAS NOW','Dune: Part Three','Deep Desert design','linear-gradient(180deg,#F6D9A4,#C46A2B)','#3B1F0E','data-pick="1"'],['IN CINEMAS NOW','Both films','Sand & Steel Double Feature','linear-gradient(110deg,#A9541F 50%,#3A4048 50%)','#fff','data-pick="2"'],['MOVIE NIGHT','Horror night','Dare You Not to Scream design','#000','#fff','data-pick="3"'],['MOVIE NIGHT','Underwater night','Under the Stars design','linear-gradient(180deg,#1C7FB0,#0B3A6B)','#fff','data-pick="4"']];
+const WORD=['','ONE','TWO','THREE','FOUR'];
+const DESIGNS=['Doomsday Admit One','Deep Desert','Sand & Steel Double Feature','Dare You Not to Scream','Under the Stars'];
+const SOON=[['2027-01-15','Children of Blood and Bone','Fantasy adventure','#B9A4FF'],['2027-01-15','The Beekeeper 2','Action thriller','#FFD447'],['2027-02-19','Star Wars, 50th anniversary','The 1977 classic, back in cinemas','#6FE0BE'],['2027-03-19','Sonic the Hedgehog 4','Family action comedy','#FF8FAB'],['2027-03-26','Godzilla x Kong: Supernova','Monster action','#6FE0BE'],['2027-06-18','Spider-Man: Beyond the Spider-Verse','Animated superhero','#FFD447']];
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const isMN=d=>d==='c'||d==='3'||d==='4';
+const cat=d=>isMN(d)?'mn':d==='x'?'cu':'rm';
+const dName=d=>d==='x'?'Customizable ticket':d==='c'?'Movie night (custom design)':d[0]==='u'?'Pre-order: '+SOON[+d.slice(1)][1]:(isMN(d)?'Movie night: ':'')+DESIGNS[+d];
+const s={paper:0,line:0,design:'0',lay:0,qr:false};
+const egp=n=>'EGP '+n.toLocaleString('en-US');
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const go=(id,focus)=>{$(id).scrollIntoView({behavior:rm.matches?'auto':'smooth'});if(focus)setTimeout(()=>$(focus).focus({preventScroll:true}),rm.matches?0:600);};
+
+const tiles=FILMS.concat(SOON.map((u,i)=>{const [y,m,d]=u[0].split('-').map(Number);return ['PRE-ORDER / '+d+' '+MON[m-1],u[1],u[2],u[3],'#1E2A78','data-pre="'+i+'"'];}));
+const tileHTML=hide=>tiles.map((t,i)=>`<button type="button" class="mini" ${t[5]} ${hide?'tabindex="-1" aria-hidden="true"':''} style="background:${t[3]};color:${t[4]};transform:rotate(${i%2?2.5:-2}deg)"><span class="mono" style="font-size:10px;letter-spacing:.1em">${t[0]}</span><b>${esc(t[1])}</b><span style="font-size:14px">${esc(t[2])}</span></button>`).join('');
+$('reel').innerHTML=tileHTML(false)+tileHTML(true);
+
+const lines=t=>t.split('\n').map(x=>x.trim()).filter(Boolean);
+function totals(){
+  let n=Math.max(1,Math.floor(+$('o9').value||1));
+  const printed=$('d1').checked,each=$('w1').checked;
+  const people=lines($('o8').value).length;
+  const addrs=printed?(each?Math.max(1,people):1):0;
+  const per=PRICES[cat(s.design)];
+  return {n,printed,each,people,fee:addrs*DEL,addrs,per,sub:n*per};
+}
+function draw(){
+  $('sws').innerHTML=P.map((p,i)=>`<button type="button" class="sw" data-p="${i}" aria-label="${p[0]}" aria-pressed="${s.paper===i}" style="background:${p[1]}"></button>`).join('');
+  $('lines').innerHTML=LINES.map((l,i)=>`<button type="button" data-l="${i}" aria-pressed="${s.line===i}">${l}</button>`).join('');
+  $('fmts').innerHTML=QRS.map((l,i)=>`<button type="button" data-q="${i}" aria-pressed="${+s.qr===i}">${l}</button>`).join('');
+  $('layb').innerHTML=LAYS.map((l,i)=>`<button type="button" data-ly="${i}" aria-pressed="${s.lay===i}">${l}</button>`).join('');
+  const q=s.qr;$('qr1').hidden=!q;$('tbars').hidden=q;$('tseat').hidden=q;$('tno').textContent=q?'SCAN AT DOOR':'No. 004871';
+  $('tk').style.background=P[s.paper][1];$('stk').style.background=P[(s.paper+1)%P.length][1];
+  $('tline').textContent=s.line?'MOVIE NIGHT':'CUSTOM';
+  $('till').hidden=s.lay!==1;const st=s.lay===2;$('tph').hidden=!st;$('tstar').hidden=!st;$('tlab').hidden=st;
+  $('pnote').textContent=LINES[s.line]+', '+LAYS[s.lay]+(q?', with your cinema QR':'');
+  $('price').textContent=egp(s.line?PRICES.mn:PRICES.cu);
+  $('horder').textContent=s.line?'Plan my movie night':'Order this ticket';
+  $('horder').href=s.line?'#movienight':'#order';
+  // order form
+  $('o0').value=s.design;$('o7').value=String(s.lay);$('oqc').checked=q;
+  const rmd=cat(s.design)==='rm';$('lw').hidden=rmd;
+  $('qf').hidden=!q;$('pf').hidden=!(st&&!rmd);
+  const mn=cat(s.design)==='mn';$('o9').min=mn?MIN_MN:1;
+  if(s.wasMN&&!mn)$('o9').value=1;s.wasMN=mn;
+  if(mn&&(+$('o9').value||0)<MIN_MN)$('o9').value=MIN_MN;
+  const t=totals();
+  $('adw').hidden=!(t.printed&&!t.each);$('rcw').hidden=!t.each;
+  $('o8l').textContent=t.printed?"Each person's name, address and phone, one per line":"Each person's email or WhatsApp number, one per line";
+  $('o8n').textContent=t.each?(t.people+' of '+t.n+' listed'+(t.people&&t.people<t.n?'. Anyone not listed gets theirs through you.':'')):'';
+  $('osum').textContent=dName(s.design)+(rmd?'':', '+LAYS[s.lay])+(q?', with cinema QR':'')+'. '+t.n+' x '+egp(t.per)+' = '+egp(t.sub)+(t.printed?' + delivery '+egp(t.fee):' + free digital delivery')+'. Total '+egp(t.sub+t.fee);
+}
+function text(){
+  const n=$('nm').value.trim(),f=$('fm').value.trim();
+  $('tname').textContent=n||'Your names here';
+  const st=$('stamp');if(n&&st.hidden){st.hidden=false;st.classList.remove('hit');void st.offsetWidth;st.classList.add('hit');}else if(!n)st.hidden=true;
+  document.querySelectorAll('.yn2').forEach(e=>e.textContent=n||'Your names here');
+  document.querySelectorAll('.yf2').forEach(e=>e.textContent=f||'your film');
+  $('tfilm').textContent=f||'Your Film Title';
+  const c=n?Math.min(4,n.split(/\s*(?:&|,|\+|\band\b|\u0648)\s*/i).filter(Boolean).length):2;
+  $('tadmit').textContent=WORD[c];
+  document.querySelectorAll('.yn').forEach(e=>e.textContent=n||'Your names here');
+  document.querySelectorAll('.yf').forEach(e=>e.textContent=(f||'Your film title').toUpperCase());
+  document.querySelectorAll('.ynu').forEach(e=>e.textContent=(n||'Your names').toUpperCase());
+  document.querySelectorAll('.yfh').forEach(e=>e.textContent=(f||'Your film').toUpperCase());
+  document.querySelectorAll('.yfc').forEach(e=>e.textContent=f||'Your Film Title');
+  document.querySelectorAll('.yc').forEach(e=>e.textContent=WORD[c]);
+  if(!$('o3').dataset.t)$('o3').value=f;
+  if(!$('o4').dataset.t)$('o4').value=n;
+}
+function heroPick(){if(cat(s.design)==='rm')s.design=s.line?$('m0').value:'x';}
+function toMovieNight(d){s.line=1;if(d)$('m0').value=d;s.design=$('m0').value;mn();draw();go('movienight','m1');}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const d=b.dataset;
+  if(d.pick){openPop(d.pick);return;}
+  if(d.buy){s.design=d.buy;draw();go('order','o1');return;}
+  if(d.pre){s.design='u'+d.pre;draw();go('order','o1');return;}
+  if(d.mnd){toMovieNight(d.mnd);return;}
+  if(d.scan){s.qr=true;draw();go('order','o1');return;}
+  if(d.lay){s.lay=+d.lay;draw();go('top');return;}
+  if(d.ly){s.lay=+d.ly;heroPick();}else if(d.q)s.qr=d.q==='1';else if(d.p){s.paper=+d.p;heroPick();}else if(d.l){s.line=+d.l;s.design=s.line?$('m0').value:'x';}else return;
+  draw();
+});
+$('horder').addEventListener('click',e=>{e.preventDefault();if(s.line===1)toMovieNight();else{s.design='x';draw();go('order','o1');}});
+$('o0').addEventListener('change',e=>{const v=e.target.value;s.design=v;if(isMN(v)){s.line=1;$('m0').value=v;}else if(v==='x')s.line=0;draw();});
+$('o7').addEventListener('change',e=>{s.lay=+e.target.value;draw();});
+$('oqc').addEventListener('change',e=>{s.qr=e.target.checked;draw();});
+['o9','o8'].forEach(i=>$(i).addEventListener('input',draw));
+['d0','d1','w0','w1'].forEach(i=>$(i).addEventListener('change',draw));
+$('o9').addEventListener('blur',()=>{const m=+$('o9').min;if((+$('o9').value||0)<m)$('o9').value=m;draw();});
+const pic=(sel,alt)=>e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);document.querySelectorAll(sel).forEach(b=>{b.textContent='';const im=new Image();im.src=u;im.alt=alt;b.appendChild(im);});};
+$('op').addEventListener('change',pic('#tph,.lph','Your photo'));
+$('oq').addEventListener('change',pic('#qr1,#qr2','Your cinema booking QR'));
+$('nm').addEventListener('input',text);$('fm').addEventListener('input',text);
+$('o3').addEventListener('input',e=>e.target.dataset.t=1);$('o4').addEventListener('input',e=>e.target.dataset.t=1);
+
+// banner ticket: tilt with mouse or finger, tap to flip
+let rx=0,ry=0,flipped=false,down=null;
+const applyT=()=>{$('c3').style.transform=`perspective(1000px) rotateX(${rx}deg) rotateY(${ry+(flipped?180:0)}deg) rotate(${flipped?2:-2}deg)`;$('c3').style.setProperty('--a',(ry*14)+'deg');};
+const tiltTo=e=>{const r=$('tilt').getBoundingClientRect(),x=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5)),y=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5));
+  rx=+(-y*12).toFixed(1);ry=+(x*(e.pointerType==='mouse'?14:24)).toFixed(1);$('c3').style.transition='transform .12s ease-out';applyT();};
+function flip(){flipped=!flipped;$('c3').classList.toggle('flipped',flipped);$('c3').style.transition=rm.matches?'none':'transform .7s cubic-bezier(.4,.2,.2,1)';applyT();
+  $('flip').setAttribute('aria-pressed',flipped);$('flipl').textContent=flipped?'Flip back to the front':'Flip to the memory side';$('tbk').setAttribute('aria-hidden',!flipped);$('front').setAttribute('aria-hidden',flipped);}
+$('tilt').addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,moved:false};$('tilt').classList.remove('wob');});
+$('tilt').addEventListener('pointermove',e=>{
+  if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>8)down.moved=true;
+  if(rm.matches)return;
+  if(e.pointerType==='mouse'||down)tiltTo(e);
+});
+$('tilt').addEventListener('pointerup',e=>{if(down&&!down.moved&&!e.target.closest('button'))flip();down=null;if(e.pointerType!=='mouse'){rx=0;ry=0;applyT();}});
+$('tilt').addEventListener('pointercancel',()=>{down=null;rx=0;ry=0;applyT();});
+$('tilt').addEventListener('pointerleave',()=>{down=null;rx=0;ry=0;applyT();});
+$('flip').addEventListener('click',flip);
+if(!rm.matches)setTimeout(()=>$('tilt').classList.add('wob'),900);
+
+// movie night builder
+const MX=[['x5','m5','w5','SNACKS','Snacks'],['x6','m6','w6','DRESS CODE','Dress code'],['x7','m7','w7','HOUSE RULE','House rule'],['x8','m8','w8','GUESTS','Guests']];
+function mn(){
+  const v=i=>$(i).value.trim();
+  $('v1').textContent=v('m1')||'Your movie night';
+  $('v2').textContent=v('m2');$('v3').textContent=v('m3');
+  const films=v('m4').split(',').map(t=>t.trim()).filter(Boolean);
+  $('v4').innerHTML=(films.length?films:['Your first film']).map(f=>`<li>${esc(f)}</li>`).join('');
+  MX.forEach(([x,,w])=>$(w).hidden=!$(x).checked);
+  $('vx').innerHTML=MX.filter(([x,m])=>$(x).checked&&v(m)).map(([,m,,l])=>`<b>${l}</b><span>${esc(v(m))}</span>`).join('');
+  $('vx').hidden=!$('vx').innerHTML;
+  const n=Math.floor(+$('m9').value||0);
+  $('v8').textContent=n>=MIN_MN?n:MIN_MN;
+  $('m9err').hidden=!$('m9').value||n>=MIN_MN;
+  $('mprice').textContent=Math.max(n,MIN_MN)+' tickets x '+egp(PRICES.mn)+' = '+egp(Math.max(n,MIN_MN)*PRICES.mn);
+}
+['m1','m2','m3','m4','m5','m6','m7','m8','m9'].forEach(i=>$(i).addEventListener('input',mn));
+['x5','x6','x7','x8'].forEach(i=>$(i).addEventListener('change',mn));
+$('m0').addEventListener('change',()=>{s.line=1;s.design=$('m0').value;draw();});
+$('m9').addEventListener('blur',()=>{if((+$('m9').value||0)<MIN_MN)$('m9').value=MIN_MN;mn();});
+$('mgo').addEventListener('click',()=>{
+  const v=i=>$(i).value.trim(),n=Math.floor(+$('m9').value||0);
+  if(n<MIN_MN){$('m9err').hidden=false;$('m9').focus();return;}
+  const L=[['m1','Movie night'],['m2','Where'],['m3','When'],['m4','Lineup']].filter(([i])=>v(i)).map(([i,l])=>l+': '+v(i));
+  MX.forEach(([x,m,,,l])=>{if($(x).checked&&v(m))L.push(l+': '+v(m));});
+  $('o5').value=L.join('\n');
+  s.line=1;s.design=$('m0').value;$('o9').value=n;draw();go('order','o1');
+});
+
+$('of').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=i=>$(i).value.trim(),t=totals(),err=[];
+  if(!v('o1')||!v('o2'))err.push('Add your name and a phone number so we can send your proof.');
+  if(cat(s.design)==='mn'&&t.n<MIN_MN)err.push('Movie night orders start at 5 tickets.');
+  if(t.printed&&!t.each&&!v('o10'))err.push('Add the delivery address for your printed tickets.');
+  if(t.each&&!t.people)err.push(t.printed?"List each person's name, address and phone, one per line.":"List each person's email or WhatsApp number, one per line.");
+  $('oerr').textContent=err.join(' ');$('oerr').hidden=!err.length;
+  if(err.length){const f=[!v('o1')&&'o1',!v('o2')&&'o2',cat(s.design)==='mn'&&t.n<MIN_MN&&'o9',t.printed&&!t.each&&!v('o10')&&'o10',t.each&&!t.people&&'o8'].find(Boolean);if(f)$(f).focus();return;}
+  const m=['New Stubworthy order','Ticket: '+dName(s.design)];
+  if(cat(s.design)!=='rm')m.push('Layout: '+LAYS[s.lay]);
+  m.push('Cinema QR on ticket: '+(s.qr?'Yes':'No'),'Number of tickets: '+t.n,'Price: '+t.n+' x '+egp(t.per)+' = '+egp(t.sub),'Name: '+v('o1'),'Phone: '+v('o2'));
+  if(v('o3'))m.push('Film: '+v('o3'));
+  m.push('Names on ticket: '+(v('o4')||v('nm')||'-'));
+  if(v('o5'))m.push('Details:\n'+v('o5'));
+  m.push('Delivery: '+(t.printed?'Printed and delivered':'Digital (free)')+(t.each?', each person separately':', all to me'));
+  if(t.printed&&!t.each)m.push('Address: '+v('o10'));
+  if(t.each)m.push((t.printed?'Addresses':'Send to')+':\n'+lines(v('o8')).join('\n'));
+  if(t.printed)m.push('Delivery fee: '+egp(t.fee)+' ('+t.addrs+(t.addrs>1?' addresses':' address')+')');
+  m.push('Total: '+egp(t.sub+t.fee));
+  const att=[];if(s.qr)att.push('booking QR');if(s.lay===2&&cat(s.design)!=='rm')att.push('photo');
+  if(att.length)m.push('I will attach my '+att.join(' and ')+' in this chat.');
+  const msg=m.join('\n');
+  $('wapre').textContent=msg;$('wanote').hidden=!att.length;$('wanote').textContent='After you send it, attach your '+att.join(' and ')+' in the same WhatsApp chat.';
+  $('wa').href='https://wa.me/201000992691?text='+encodeURIComponent(msg);
+  $('of').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center',behavior:rm.matches?'auto':'smooth'});
+});
+$('again').addEventListener('click',()=>{$('of').reset();['o3','o4'].forEach(i=>delete $(i).dataset.t);s.qr=false;s.lay=0;text();draw();$('done').hidden=true;$('of').hidden=false;$('oerr').hidden=true;});
+
+// ready-made pop-up
+const pop=$('pop');let popI=null;
+function openPop(i){
+  popI=String(i);const card=document.querySelector(`.design [data-pick="${i}"]`).closest('.design'),mnd=isMN(popI);
+  $('popv').replaceChildren(card.querySelector('.tkt').cloneNode(true),$('pqb'));
+  $('poph').textContent=card.querySelector('h3').textContent;
+  $('popt').textContent=card.querySelector('.tag').textContent;
+  $('popd').textContent=card.querySelector('p:not(.tag)').textContent;
+  $('popk').textContent=mnd?'Movie night ticket':'Ready-made ticket';
+  $('popp').textContent=mnd?'EGP 149 a ticket':'EGP 99';
+  $('popgo').textContent=mnd?'Plan my movie night (5+ tickets)':'Continue to order';
+  $('popn').value=$('nm').value;
+  $('pq0').checked=!s.qr;$('pq1').checked=s.qr;popQ();
+  if(pop.showModal)pop.showModal();else pop.setAttribute('open','');
+  pop.scrollTop=0;$('popx').focus({preventScroll:true});
+}
+function popQ(){const on=$('pq1').checked;$('pqn').hidden=!on;$('pqb').hidden=!on;}
+const closePop=()=>{if(pop.close)pop.close();else pop.removeAttribute('open');};
+$('pq0').addEventListener('change',popQ);$('pq1').addEventListener('change',popQ);
+$('popn').addEventListener('input',()=>{$('nm').value=$('popn').value;text();});
+$('popx').addEventListener('click',closePop);
+pop.addEventListener('click',e=>{if(e.target===pop)closePop();});
+$('popgo').addEventListener('click',()=>{
+  s.qr=$('pq1').checked;closePop();
+  if(isMN(popI)){toMovieNight(popI);return;}
+  s.design=popI;draw();go('order','o1');
+});
+
+const today=new Date();today.setHours(0,0,0,0);
+$('board').innerHTML=SOON.map((u,i)=>{const [y,m,d]=u[0].split('-').map(Number),dt=new Date(y,m-1,d),days=Math.round((dt-today)/864e5);
+  return `<article class="slot"><div class="when" style="background:${u[3]}"><b>${d}</b><span>${MON[m-1]} ${y}</span></div><div class="what"><h3>${esc(u[1])}</h3><span class="g">${esc(u[2])}</span><span class="cd">${days>0?'Opens in '+days+' days':'In cinemas now'}</span><button type="button" class="btn" data-pre="${i}">Pre-order a ticket</button></div></article>`}).join('');
+$('preg').innerHTML=SOON.map((u,i)=>`<option value="u${i}">${esc(u[1])}</option>`).join('');
+mn();draw();text();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
